@@ -58,12 +58,7 @@ qplot(NA_Sales, EU_Sales, data=turtle_sales, geom='boxplot')
 
 
 # Observations and Insights from initial data.
-# we were able to eliminate various other columns which were non usable 
-# the initial outlook suggest that x360 sales were highest
-# the ps3 and pc games sales were in good proximity and were 2nd highest
-# the other gaming units giving fights were wii and DS
-# boxplot was able to deduce that sales of pc and  had product in 7500 range.
-
-  
-
-
+# The platform histogram counts titles in the data set, not sales.
+# Xbox 360 (47), PS3 (41) and PC (40) have the most titles, followed by Wii (30) and DS (26).
+# Most titles sell modestly and a few sell very well, so sales are strongly right-skewed.
+# Sales by platform are compared in week 5.
