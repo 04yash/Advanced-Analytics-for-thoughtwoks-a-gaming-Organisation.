@@ -29,8 +29,14 @@ turtle_sales[is.na(turtle_sales)]
 # Use the group_by and aggregate functions.
 # Group data based on Product and determine the sum per Product.
 
-aggregate(Product~Global_Sales+EU_Sales+NA_Sales,turtle_sales,mean)
-aggregate(Product~Global_Sales+EU_Sales+NA_Sales,turtle_sales,sum)
+# Product is an ID number, so sales are totalled for each product.
+product_sales <- aggregate(cbind(NA_Sales, EU_Sales, Global_Sales)~Product, turtle_sales, sum)
+head(product_sales)
+
+# Total the sales for each platform, highest global sales first.
+platform_sales <- aggregate(cbind(NA_Sales, EU_Sales, Global_Sales)~Platform, turtle_sales, sum)
+platform_sales <- platform_sales[order(-platform_sales$Global_Sales), ]
+platform_sales
 
 # Determine the unique values in each column
 unique(turtle_sales$Product)
@@ -39,16 +45,23 @@ unique(turtle_sales$Platform)
 
 unique(turtle_sales$Global_Sales)
 
-#  bar plot is the best to compare the game sales.
+# Bar plots compare the number of titles and the sales for each platform.
 
 # 4. Visualise data
 
 # Create barplots.
 
 barplot(table(turtle_sales$Platform),
-        main='Product',
+        main='Number of titles by platform',
         xlab='Platform',
-        ylab='Global_Sales',
+        ylab='Number of titles',
+        col='blue')
+
+barplot(platform_sales$Global_Sales,
+        names.arg=platform_sales$Platform,
+        main='Global sales by platform',
+        xlab='Platform',
+        ylab='Global sales (millions)',
         col='blue')
 
 # Boxplot
@@ -74,14 +87,12 @@ hist(turtle_sales$Product)
 # 4. Determine normality of data.
 
 # Specify qqnorm function (draw a qqplot).
-qqnorm(turtle_sales$Product)
 qqnorm(turtle_sales$Global_Sales)
 qqnorm(turtle_sales$EU_Sales)
 qqnorm(turtle_sales$NA_Sales)
 
 
 # Specify qqline function.
-qqline(turtle_sales$Product) 
 qqline(turtle_sales$Global_Sales) 
 qqline(turtle_sales$EU_Sales) 
 qqline(turtle_sales$NA_Sales)
@@ -91,7 +102,6 @@ qqline(turtle_sales$NA_Sales)
 
 ## Shapiro-Wilk test:
 # Specify shapiro.test function (Shapiro-Wilk test).
-shapiro.test(turtle_sales$Product)
 shapiro.test(turtle_sales$Global_Sales)
 shapiro.test(turtle_sales$EU_Sales)
 shapiro.test(turtle_sales$NA_Sales)
@@ -101,15 +111,14 @@ install.packages('moments')
 library(moments)
 
 # Specify the skewness and kurtosis functions.
-skewness(turtle_sales$Product) 
-kurtosis(turtle_sales$Product)
+skewness(turtle_sales$Global_Sales)
+kurtosis(turtle_sales$Global_Sales)
 
 # Determine the correlation
 
 # Specify the cor function.
 # Set the first and second variables
 
-cor(turtle_sales$Product, turtle_sales$Global_Sales)
 cor(turtle_sales$EU_Sales, turtle_sales$NA_Sales) 
 
 # 2. Creating ggplot for better insight.
@@ -235,15 +244,12 @@ ggplot(data = turtle_sales, aes(x = Product , y =Platform , size = NA_Sales,colo
 
 # Observations and Insights
 
-# the first thing we notice when we sum and compare  the data points of north american sales and european sales is that the number are very much in proximity.
-# we can establish that turtle games have a good north american sales in comparison to european market.
-# the global scale market is huge and bring in lot of numbers
-# the product numbers in global sales will go higher but in different platforms
-# people are experimenting with technology and new fronts of enjoyment are being explored by everyone as can be seen in scatterplots with various outlooks
-# overall the market for pc and ps4 and x360  is not going anywhere they have there sales and need to capitalized
-# overall the data sales suggest the sales data in over 40 years has changed a lot of new variation of consoles and other enjoyable tech is available at hand 
-# the growth of gaming industry seems to be splattering in global sales hence the turtle team needs to focus on the market space and their requirement.
-# overall we can see wii sales did really well in on the markets be it global , north american, european.
-# the comparison between north american and global sales the platforms sales of Wii,NES,GB,DS, performed better in north american market in comparsion to their sales in north america
-# while comparing platforms sales in north american and European market the Wii platform had bigger sales number in european market in comparison to north american market.
-# Sales number of gaming consoles platforms such as gameboy, nintendo DS, SNES,GBA were also surprising across all the market and hence these platforms are becoming a strong competition for established platforms like playstation,x360 and pc. 
+# Wii has the highest global sales (312.6), ahead of Xbox 360 (253.8), PS3 (211.6) and DS (205.0).
+# Xbox 360 has the most titles, so Wii earns more per title.
+# Total sales are higher in North America (885.6) than in Europe (578.6).
+# Wii sells more in North America (149.5) than in Europe (105.0).
+# PS3, PS4 and PC are the main platforms that sell more in Europe than in North America.
+# NES, SNES and GB sell far more in North America than in Europe.
+# North American and European sales are positively correlated (about 0.71), so titles that do well
+# in one market tend to do well in the other.
+# The sales columns are not normally distributed: a few very large titles pull the average up.
